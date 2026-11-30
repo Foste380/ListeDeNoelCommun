@@ -123,15 +123,15 @@ async function FindGift() {
                             const GiftRefBool = UnderBlocList[2];
 
                             var GiftRefVisBool;
-                            if (GiftRefBool) {
-                                GiftRefVisBool = `<div class="Boolean">
-                                                    <img src="Image/Placeholder/Placeholder scare.png" id="Link${GiftLinkLicenerNb}" class="TrueVis Hide">
+                            if (GiftRefBool == "true") {
+                                GiftRefVisBool = `<div class="Boolean" id="Link${GiftLinkLicenerNb}" data-title="${MainGiftTitle}">
+                                                    <img src="Image/Placeholder/Placeholder scare.png" class="TrueVis">
                                                 </div>`
                                 GiftLinkLicenerNb++;
                             }
-                            else {
-                                GiftRefVisBool = `<div class="Boolean">
-                                                    <img src="Image/Placeholder/Placeholder scare.png" id="Link${GiftLinkLicenerNb}"class="TrueVis">
+                            else if (GiftRefBool == "false") {
+                                GiftRefVisBool = `<div class="Boolean" id="Link${GiftLinkLicenerNb}" data-title="${MainGiftTitle}">
+                                                    <img src="Image/Placeholder/Placeholder scare.png" class="TrueVis Hide">
                                                 </div>`
                                 GiftLinkLicenerNb++;
                             }
@@ -251,7 +251,6 @@ async function FindGift() {
                             </Section>`
                 //alert("Gift created");
                 GiftListe.insertAdjacentHTML("beforeend", htmlGift);
-
                 //Add Particip
                 const BtnAddPart = document.getElementById(`btn${MainGiftTitle}`);
                 if (!BtnAddPart) {
@@ -290,13 +289,32 @@ async function FindGift() {
                         else {
                             alert("text or link not found")
                         }
-                    })
+                    });
                 } catch (error) {
                     alert(err);
                 }
 
-
             });
+
+            //Add Bool link
+            const BoolLinkList = document.querySelectorAll(".Boolean");
+            BoolLinkList.forEach((UnderBloc) => {
+
+                UnderBloc.addEventListener("click", () => {
+                    const UnderSousBloc = UnderBloc.querySelector(".TrueVis");
+                    alert(`click ${UnderSousBloc}`);
+
+                    if (UnderSousBloc.classList.contains("Hide")) {
+                        alert(`click for show ${UnderSousBloc}`);
+                        NewLink(UnderBloc, "", UnderBloc.dataset.title, "true");
+                    }
+                    else {
+                        alert(`click for hide ${UnderSousBloc}`);
+                        NewLink(UnderBloc, "", UnderBloc.dataset.title, "false");
+                    }
+                });
+            });
+
         }
     } catch (err) {
         alert(err);
@@ -357,8 +375,17 @@ async function NewPrice(params, params1) {
     }
 }
 
-async function NewLink(params, paramsBis, params1) {
-    var TitleToAdd = params.value;
+async function NewLink(params, paramsBis, params1, params2 = false) {
+    var TitleToAdd
+    if (params.tagName === "INPUT") {
+        TitleToAdd = params.value;
+    }
+    else {
+        TitleToAdd = params.id
+    }
+
+    alert(TitleToAdd);
+
     const LinkToAdd = paramsBis.value;
 
     const respond = await fetch(`${URLDataBase}?Page=GiftList`);
@@ -371,16 +398,27 @@ async function NewLink(params, paramsBis, params1) {
         const ActualElement = SpecGiftName[0].Ref;
 
         var Participant;
-
+        var nbLink = 0;
 
         var TextToSend = "";
         if (ActualElement) {
             Participant = ActualElement.split(",").map(Nom => Nom.trim());
+            const TotalNb = Participant.length;
+            var actCount = 1
             Participant.forEach((bloc) => {
                 const blocSep = bloc.split("::").map(Nom => Nom.trim());
 
-                if (blocSep[1] != LinkToAdd) {
-                    TextToSend = TextToSend + bloc + ",";
+                if (TitleToAdd == `Link${nbLink.toString()}`) {
+                    TextToSend = TextToSend + blocSep[0] + "::" + blocSep[1] + "::" + params2;
+                    alert(TextToSend);
+                }
+                else if (blocSep[1] != LinkToAdd) {
+                    TextToSend = TextToSend + bloc;
+                }
+
+                if (actCount != TotalNb) {
+                    TextToSend = TextToSend + ",";
+                    actCount++
                 }
             })
         }
@@ -388,17 +426,10 @@ async function NewLink(params, paramsBis, params1) {
         if (LinkToAdd != "" && LinkToAdd != null) {
             if (!TitleToAdd || TitleToAdd == "") {
                 TitleToAdd = "Sans Nom";
-                alert(`Nouveau nom : ${TitleToAdd}`)
             }
-            const TextToAdd = TitleToAdd + "::" + LinkToAdd + "::false";
+            const TextToAdd = "," + TitleToAdd + "::" + LinkToAdd + "::false";
             TextToSend = TextToSend + TextToAdd;
         }
-        else {
-            alert("lien manquant");
-            return;
-        }
-
-        alert("text : " + TextToSend);
 
         const Send = await fetch(URLDataBase, {
             method: "POST",
