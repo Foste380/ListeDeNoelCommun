@@ -115,6 +115,7 @@ async function FindGift() {
                 if (GiftRef) {
                     GiftRefList = GiftRef.split(",").map(Nom => Nom.trim());
                     if (GiftRefList) {
+                        var GiftLinkLicenerNb = 0;
                         GiftRefList.forEach((UnderBloc) => {
                             const UnderBlocList = UnderBloc.split("::").map(Nom => Nom.trim());
 
@@ -122,15 +123,16 @@ async function FindGift() {
                             const GiftRefLink = UnderBlocList[1];
                             const GiftRefBool = UnderBlocList[2];
 
+
                             var GiftRefVisBool;
                             if (GiftRefBool == "true") {
-                                GiftRefVisBool = `<div class="Boolean" id="Link${GiftLinkLicenerNb}" data-title="${MainGiftTitle}">
+                                GiftRefVisBool = `<div class="Boolean" id="Link${GiftLinkLicenerNb}${MainGiftTitle}" data-title="${MainGiftTitle}">
                                                     <img src="Image/Placeholder/Placeholder scare.png" class="TrueVis">
                                                 </div>`
                                 GiftLinkLicenerNb++;
                             }
                             else if (GiftRefBool == "false") {
-                                GiftRefVisBool = `<div class="Boolean" id="Link${GiftLinkLicenerNb}" data-title="${MainGiftTitle}">
+                                GiftRefVisBool = `<div class="Boolean" id="Link${GiftLinkLicenerNb}${MainGiftTitle}" data-title="${MainGiftTitle}">
                                                     <img src="Image/Placeholder/Placeholder scare.png" class="TrueVis Hide">
                                                 </div>`
                                 GiftLinkLicenerNb++;
@@ -302,14 +304,14 @@ async function FindGift() {
 
                 UnderBloc.addEventListener("click", () => {
                     const UnderSousBloc = UnderBloc.querySelector(".TrueVis");
-                    alert(`click ${UnderSousBloc}`);
+                    //alert(`click ${UnderSousBloc}`);
 
                     if (UnderSousBloc.classList.contains("Hide")) {
-                        alert(`click for show ${UnderSousBloc}`);
+                        //alert(`click for show ${UnderSousBloc}`);
                         NewLink(UnderBloc, "", UnderBloc.dataset.title, "true");
                     }
                     else {
-                        alert(`click for hide ${UnderSousBloc}`);
+                        //alert(`click for hide ${UnderSousBloc}`);
                         NewLink(UnderBloc, "", UnderBloc.dataset.title, "false");
                     }
                 });
@@ -384,7 +386,7 @@ async function NewLink(params, paramsBis, params1, params2 = false) {
         TitleToAdd = params.id
     }
 
-    alert(TitleToAdd);
+    //alert(TitleToAdd);
 
     const LinkToAdd = paramsBis.value;
 
@@ -408,12 +410,14 @@ async function NewLink(params, paramsBis, params1, params2 = false) {
             Participant.forEach((bloc) => {
                 const blocSep = bloc.split("::").map(Nom => Nom.trim());
 
-                if (TitleToAdd == `Link${nbLink.toString()}`) {
+                if (TitleToAdd == `Link${nbLink.toString()}${params1}`) {
                     TextToSend = TextToSend + blocSep[0] + "::" + blocSep[1] + "::" + params2;
-                    alert(TextToSend);
+                    //alert(TextToSend);
+                    nbLink++
                 }
                 else if (blocSep[1] != LinkToAdd) {
                     TextToSend = TextToSend + bloc;
+                    nbLink++
                 }
 
                 if (actCount != TotalNb) {
@@ -446,7 +450,7 @@ async function NewLink(params, paramsBis, params1, params2 = false) {
         })
 
         const SendRespond = await Send.text();
-        alert(SendRespond);
+        //alert(SendRespond);
 
         FindGift();
     }

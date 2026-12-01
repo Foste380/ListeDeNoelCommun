@@ -296,6 +296,11 @@ a {
     color: var(--SemiDark) !important;
 }
 
+.info {
+    max-width: fit-content;
+    justify-self: center;
+}
+
 .PartPrix {
     font-weight: bold;
     margin-left: 0.5rem;
