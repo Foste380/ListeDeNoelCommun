@@ -86,7 +86,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         else {
             Family.textContent = "Selectionner une famille";
-            Family.style.backgroundColor = "lightgrey";
             Family.style.borderColor = "grey";
             if (MaListe) {
                 MaListe.classList.toggle("Hide", true);
