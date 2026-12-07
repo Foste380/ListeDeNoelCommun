@@ -212,45 +212,45 @@ async function FindGift() {
 
                 //CONTENT
                 const htmlGift = `<Section id="${MainGiftTitle}" class="block  FlexMain" style="align-items: start">
-                                <div style="width: 100%;">
-                                    <h3>${MainGiftTitle}</h3>
-                                    <div class="tags-liste">
-                                        <div class="FlexSpec">
-                                            <p class="tag ${GiftPrioHiden}" style="background-color: var(--${GiftPrioColor})">${GiftPrio}</p>
-                                            <p class="tag" style="background-color: var(${TagPriceColor})">${TagPriceOrder}</p>    
+                                    <div style="width: 100%;">
+                                        <h3>${MainGiftTitle}</h3>
+                                        <div class="tags-liste">
+                                            <div class="FlexSpec">
+                                                <p class="tag ${GiftPrioHiden}" style="background-color: var(--${GiftPrioColor})">${GiftPrio}</p>
+                                                <p class="tag" style="background-color: var(${TagPriceColor})">${TagPriceOrder}</p>    
+                                            </div>
+                                            <div class="FlexSpec">
+                                                ${GiftDepContent}
+                                                <p class="tag">${GiftCat}</p>
+                                            </div>
                                         </div>
-                                        <div class="FlexSpec">
-                                            ${GiftDepContent}
-                                            <p class="tag">${GiftCat}</p>
+                                        <p class="Description">${GiftDesc}</p>
+                                        ${GiftRefContent}
+                                        <div class="Flex" style="margin-bottom: 0.5rem;">
+                                            <img src="Image/Placeholder/Placeholder scare.png" class="BtnPlus" id="LinkBtn${MainGiftTitle}">
+                                            <div>
+                                                <input type="text" id="NewLinkTitle${MainGiftTitle}" class="Ref Unset" Placeholder="Intuler du nouveau lien" >
+                                                <input type="text" id="NewLinkContent${MainGiftTitle}" class="Ref Unset" Placeholder="Ajouté un lien" >
+                                            </div>
                                         </div>
                                     </div>
-                                    <p class="Description">${GiftDesc}</p>
-                                    ${GiftRefContent}
-                                    <div class="Flex" style="margin-bottom: 0.5rem;">
-                                        <img src="Image/Placeholder/Placeholder scare.png" class="BtnPlus" id="LinkBtn${MainGiftTitle}">
+                                    <div style="width: 100%;">
+                                        <div class="Flex">
+                                            <p style="font-weight: bold;">${Math.round(GiftPrixPourc)}%</p>
+                                            <div class="ScrollBar">
+                                                <div class="Bar" style="width: ${GiftPrixPourc}%; background-color: ${GiftPrixColor}"></div>
+                                            </div>
+                                            <p style="font-weight: bold; font-size: 1.2rem;">${GiftIndivPrix}€</p>
+                                        </div>
                                         <div>
-                                            <input type="text" id="NewLinkTitle${MainGiftTitle}" class="Ref Unset" Placeholder="Intuler du nouveau lien" >
-                                            <input type="text" id="NewLinkContent${MainGiftTitle}" class="Ref Unset" Placeholder="Ajouté un lien" >
+                                            <p class="Participant">Participant</p>
+                                            ${GiftPartcipContentSelf}
+                                            <div>
+                                                ${GiftPartcipContent}
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                                <div style="width: 100%;">
-                                    <div class="Flex">
-                                        <p style="font-weight: bold;">${Math.round(GiftPrixPourc)}%</p>
-                                        <div class="ScrollBar">
-                                            <div class="Bar" style="width: ${GiftPrixPourc}%; background-color: ${GiftPrixColor}"></div>
-                                        </div>
-                                        <p style="font-weight: bold; font-size: 1.2rem;">${GiftIndivPrix}€</p>
-                                    </div>
-                                    <div>
-                                        <p class="Participant">Participant</p>
-                                        ${GiftPartcipContentSelf}
-                                        <div>
-                                            ${GiftPartcipContent}
-                                        </div>
-                                    </div>
-                                </div>
-                            </Section>`
+                                </Section>`
                 //alert("Gift created");
                 GiftListe.insertAdjacentHTML("beforeend", htmlGift);
                 //Add Particip

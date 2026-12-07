@@ -10,6 +10,7 @@
 
     <script src="script.js" defer></script>
     <script src="Gift.js" defer></script>
+    <script src="GiftAdder.js" defer></script>
 
     <title>Liste de cadeau</title>
 </head>
@@ -24,6 +25,61 @@
         <h3>Ajouter un cadeau</h3>
     </main>
     <main class="Loged">
+        <div id="AddGiftSection" class="AddGiftSection Hide">
+            <Section class="block FlexMain" style="align-items: start">
+                <div style="width: 100%;">
+                    <input type="text" class="Ref Unset AddedTitle" placeholder="Titre" style="width: 95%;">
+                    <div class="FlexMain">
+                        <select class="Ref Unset">
+                            <option>Aucune priorité</option>
+                            <option>Plus Grosse Priorite</option>
+                            <option>Prioritere</option>
+                            <option>En dernier</option>
+                        </select>
+                        <select id="GiftDepend" class="Ref Unset">
+                        </select>
+                        <select class="Ref Unset">
+                            <option>Aucune catégorie</option>
+                            <option>Cosmétique</option>
+                            <option>Jeux de société</option>
+                            <option>Jeux de carte</option>
+                            <option>Jeux vidéo</option>
+                            <option>livre</option>
+                            <option>music</option>
+                            <option>cuisine</option>
+                            <option>meuble</option>
+                            <option>bien être</option>
+                            <option>jardinnage</option>
+                            <option>Electronique</option>
+                            <option>Smartphone & outils intélligent</option>
+                            <option>construction</option>
+                            <option>Nourriture</option>
+                            <option>Decoration</option>
+                            <option>Vetement</option>
+                        </select>
+                    </div>
+                    <input type="text" class="Ref Unset AddedSec" placeholder="Description" style="width: 98%;">
+                    <div class="Flex" style="margin-bottom: 0.5rem;">
+                        <img src="Image/Placeholder/Placeholder scare.png" class="BtnPlus" id="NewLinkBtn">
+                        <div>
+                            <input type="text" id="NewLinkTitle" class="Ref Unset" Placeholder="Intuler">
+                            <input type="text" id="NewLinkContent" class="Ref Unset" Placeholder="Lien">
+                        </div>
+                    </div>
+                </div>
+                <div style="width: 100%;">
+                    <input type="number" class="Ref Unset AddedTitle" placeholder="Prix" style="width: 95%;">
+                    <div class="Flex" style="justify-self: end;">
+                        <div id="UnvalidBtn" class="block" style="cursor: pointer; width: fit-content; margin: 0.5rem;">
+                            <h3>✖</h3>
+                        </div>
+                        <div id="ValidBtn" class="block" style="cursor: pointer; width: fit-content; margin: 0.5rem;">
+                            <h3>Aujouter</h3>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
         <div id="GiftListe">
 
         </div>

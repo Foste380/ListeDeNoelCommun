@@ -26,6 +26,10 @@ const BtnLogout = document.getElementById("LogOut");
 const LogObjectListe = document.querySelectorAll(".Loged");
 const UnlogObjectListe = document.querySelectorAll(".Unloged");
 
+const AddButton = document.getElementById("AddGiftBtn");
+const AddGiftSection = document.getElementById("AddGiftSection");
+const AnnBtn = document.getElementById("UnvalidBtn")
+
 const URLDataBase = "https://script.google.com/macros/s/AKfycbyf_bjwZXkXK-io8uWTY01pHf4m3ZALbwzOq-2IT9_WNW9lK69_weIOuO28Iy7VgMbNjQ/exec";
 const SessionKey = "SessionCadeauListe"
 
@@ -97,9 +101,22 @@ document.addEventListener("DOMContentLoaded", () => {
                 NoFamMess.classList.toggle("Hide", !IsLog);
             }
         }
-
     }
 })
+
+// Hide Add Gift sectiojn
+if (AnnBtn) {
+    AnnBtn.addEventListener("click", () => {
+        AddGiftSection.classList.toggle("Hide", true);
+    })
+}
+
+// Show Add Gift section
+if (AddButton) {
+    AddButton.addEventListener("click", () => {
+        AddGiftSection.classList.toggle("Hide", false);
+    })
+}
 
 //Fonctionnement Family liste
 if (Family) {
